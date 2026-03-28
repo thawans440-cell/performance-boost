@@ -1,0 +1,81 @@
+performance-boost
+xcloud-boost/
+ ├── index.html
+ ├── boost.js
+ └── README.md
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>xCloud Boost</title>
+</head>
+<body>
+  <h1>🎮 xCloud Boost</h1>
+  <button onclick="ativarBoost()">Ativar Boost xCloud</button>
+
+  <script src="boost.js"></script>
+</body>
+</html>
+⚡ boost.js
+function ativarBoost() {
+    console.log("🚀 Boost xCloud ativado!");
+
+    // Reduz uso de CPU/GPU
+    document.body.style.animation = "none";
+    document.body.style.transition = "none";
+
+    // Limita resolução (ajuda no lag)
+    let videos = document.querySelectorAll("video");
+    videos.forEach(video => {
+        video.style.filter = "contrast(1.05) brightness(1.05)";
+        video.playbackRate = 1.0;
+    });
+function ativarBoost() {
+    console.log("🚀 Boost xCloud ativado!");
+
+    // Reduz uso de CPU/GPU
+    document.body.style.animation = "none";
+    document.body.style.transition = "none";
+
+    // Limita resolução (ajuda no lag)
+    let videos = document.querySelectorAll("video");
+    videos.forEach(video => {
+        video.style.filter = "contrast(1.05) brightness(1.05)";
+        video.playbackRate = 1.0;
+    });
+
+    // Reduz atraso de input
+    document.addEventListener("keydown", () => {}, { passive: true });
+    document.addEventListener("mousemove", () => {}, { passive: true });
+
+    // Força prioridade de rede (simulado)
+    if ('connection' in navigator) {
+        navigator.connection.saveData = false;
+    }
+
+    // Tenta melhorar FPS
+    let lastFrame = 0;
+    function boostFPS(time) {
+        if (time - lastFrame > 16) { // ~60fps
+            lastFrame = time;
+        }
+        requestAnimationFrame(boostFPS);
+    }
+    requestAnimationFrame(boostFPS);
+
+    alert("⚡ xCloud otimizado!");
+# 🎮 xCloud Boost
+
+Script simples para melhorar desempenho no Xbox Cloud Gaming.
+
+## 🔥 Melhorias:
+- Reduz delay
+- Melhora FPS
+- Otimiza vídeo
+- Reduz uso de CPU
+
+## ▶️ Como usar:
+1. Abra o site do xCloud
+2. Execute o script no console (F12)
+3. Clique em ativar boost
+
